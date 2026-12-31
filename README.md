@@ -39,8 +39,11 @@ npx newman run postman/inventario.postman_collection.json -e postman/local.postm
 
 ## Publicar
 
-1. Escribe la dirección del servidor en `frontend/public/config.json`.
-2. Compila con `npm run build` dentro de `frontend`.
-3. Ejecuta `npx firebase-tools@14 deploy --only hosting,firestore:rules --project ID_DEL_PROYECTO`.
+1. **API en Render:** crea el servicio con [este enlace](https://render.com/deploy?repo=https://github.com/Orla08/Inventario-negocio). Pide una sola variable, `FIREBASE_CREDENCIALES`: el contenido del JSON que se genera en Firebase, en Configuración del proyecto, Cuentas de servicio.
+2. **Sitio en Firebase:** en [Cloud Shell](https://shell.cloud.google.com), ejecuta:
 
-El servidor recibe su configuración por variables de entorno (ver `backend/.env.example`). La llave de la cuenta de servicio nunca se guarda en el repositorio.
+```bash
+git clone https://github.com/Orla08/Inventario-negocio.git && cd Inventario-negocio && bash publicar.sh
+```
+
+El script pide las claves de las dos cuentas de demostración, carga los datos de ejemplo y publica el sitio y las reglas de Firestore. La llave de la cuenta de servicio nunca se guarda en el repositorio.

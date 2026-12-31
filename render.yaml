@@ -1,7 +1,7 @@
 # Servidor Node.js en el plan gratuito de Render (sin tarjeta).
 services:
   - type: web
-    name: inventario-api
+    name: inventario-negocio-api
     runtime: node
     plan: free
     rootDir: backend
@@ -10,8 +10,8 @@ services:
     healthCheckPath: /api/salud
     envVars:
       - { key: NODE_VERSION, value: "22" }
-      - { key: GOOGLE_APPLICATION_CREDENTIALS, value: /etc/secrets/firebase.json }
-      - { key: GOOGLE_CLOUD_PROJECT, sync: false }
-      - { key: ORIGENES_PERMITIDOS, sync: false }
-      - { key: ADMIN_EMAILS, sync: false }
-      - { key: VENDEDOR_EMAILS, sync: false }
+      - { key: GOOGLE_CLOUD_PROJECT, value: inventario-tienda-f5fea }
+      - { key: ORIGENES_PERMITIDOS, value: "https://inventario-tienda-f5fea.web.app,https://inventario-tienda-f5fea.firebaseapp.com" }
+      - { key: ADMIN_EMAILS, value: admin@inventario.test }
+      - { key: VENDEDOR_EMAILS, value: vendedor@inventario.test }
+      - { key: FIREBASE_CREDENCIALES, sync: false }
