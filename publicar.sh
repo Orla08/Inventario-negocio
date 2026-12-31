@@ -25,4 +25,12 @@ printf '{ "apiUrl": "%s" }\n' "$API" > frontend/public/config.json
 (cd frontend && npm ci && npm run build)
 npx -y firebase-tools@14 deploy --only hosting,firestore:rules --project "$GOOGLE_CLOUD_PROJECT"
 echo "Sitio: https://$GOOGLE_CLOUD_PROJECT.web.app"
-curl -fsS --max-time 90 "$API/api/salud" && echo " API: $API" || echo "La API no responde en $API. Revisa Render."
+curl -fsS --max-time 90 "$API/api/salud" >/dev/null || { echo "La API no responde en $API. Revisa Render."; exit 1; }
+
+# Prueba el entorno publicado con la misma colección de Postman.
+SITIO="https://$GOOGLE_CLOUD_PROJECT.web.app"
+CLAVE_WEB=$(curl -fsS "$SITIO/__/firebase/init.json" | node -pe 'JSON.parse(require("fs").readFileSync(0)).apiKey')
+npx -y newman@6 run postman/inventario.postman_collection.json \
+  --env-var "baseUrl=$API" --env-var "authUrl=https://identitytoolkit.googleapis.com" --env-var "apiKey=$CLAVE_WEB" \
+  --env-var "adminCorreo=$ADMIN_EMAILS" --env-var "adminClave=$CLAVE_ADMIN"
+echo "Listo. Sitio: $SITIO"
