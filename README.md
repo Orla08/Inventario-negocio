@@ -47,3 +47,5 @@ git clone https://github.com/Orla08/Inventario-negocio.git && cd Inventario-nego
 ```
 
 El script pide las claves de las dos cuentas de demostración, carga los datos de ejemplo y publica el sitio y las reglas de Firestore. La llave de la cuenta de servicio nunca se guarda en el repositorio.
+
+Para repetir las pruebas sin publicar de nuevo: `bash probar.sh`. Ejecuta las pruebas automatizadas y la colección de Postman contra el entorno publicado.
