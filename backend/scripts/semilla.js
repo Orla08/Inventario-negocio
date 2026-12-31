@@ -15,9 +15,17 @@ const PRODUCTOS = [
   ['LAC-001', 'Leche entera 1 L', 3, 4600, 30, 15], ['LAC-002', 'Yogur de fresa 200 g', 3, 3200, 0, 6],
 ];
 
+// Si la cuenta ya existe, le asigna la clave nueva: volver a ejecutar el script sirve para cambiarla.
 async function cuenta(correo, clave) {
-  try { await getAuth().createUser({ email: correo, password: clave, emailVerified: true }); console.log('Cuenta creada:', correo); }
-  catch (e) { if (e.code !== 'auth/email-already-exists') throw e; console.log('La cuenta ya existía:', correo); }
+  const auth = getAuth();
+  try {
+    await auth.createUser({ email: correo, password: clave, emailVerified: true });
+    console.log('Cuenta creada:', correo);
+  } catch (e) {
+    if (e.code !== 'auth/email-already-exists') throw e;
+    await auth.updateUser((await auth.getUserByEmail(correo)).uid, { password: clave });
+    console.log('Clave actualizada:', correo);
+  }
 }
 (async () => {
   initializeApp({ projectId: config.proyecto });
