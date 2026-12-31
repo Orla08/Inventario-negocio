@@ -9,6 +9,14 @@ Sitio web para controlar productos, categorías y existencias de un negocio pequ
 | Datos | Cloud Firestore |
 | Acceso | Firebase Authentication con dos roles: administrador y vendedor |
 
+## Sitio publicado
+
+- Sitio: https://inventario-tienda-f5fea.web.app
+- API: https://inventario-negocio-api.onrender.com/api/salud
+- Documentación de la API: https://inventario-negocio-api.onrender.com/api/docs/
+
+La API usa el plan gratuito de Render. Tras 15 minutos sin uso, la primera respuesta puede tardar cerca de un minuto.
+
 ## Ejecutar en local
 
 Requiere Node.js 22.22 o superior y Java 21 (lo usa el emulador de Firestore). Abre una terminal para cada paso:
