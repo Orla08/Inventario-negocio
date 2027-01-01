@@ -14,6 +14,7 @@ Sitio web para controlar productos, categorías y existencias de un negocio pequ
 - Sitio: https://inventario-tienda-f5fea.web.app
 - API: https://inventario-negocio-api.onrender.com/api/salud
 - Documentación de la API: https://inventario-negocio-api.onrender.com/api/docs/
+- Video de sustentación: https://youtu.be/-2w1Kg7Jito
 
 La API usa el plan gratuito de Render. Tras 15 minutos sin uso, la primera respuesta puede tardar cerca de un minuto.
 
